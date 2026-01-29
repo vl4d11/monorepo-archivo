@@ -1,0 +1,22 @@
+{
+  "name": "proyecto-monorepo-archivos",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:api": "dotnet watch run --project apps/proyecto-archivos-vladi",
+    "dev:web": "cd apps/archivos_front && bun run dev",
+    "dev": "concurrently \"bun run dev:api\" \"bun run dev:web\"",
+    "clean:web": "rm -rf proyecto-archivos-vladi/wwwroot/js/home",
+    "build:web": "bun run clean:web && cd apps/archivos_front && bun run build",
+    "build:api": "dotnet publish apps/proyecto-archivos-vladi/proyecto-archivos-vladi.csproj -c Release -o ./publicado",
+    "build": "bun run build:web && bun run build:api"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "concurrently": "^9.2.1"
+  }
+}

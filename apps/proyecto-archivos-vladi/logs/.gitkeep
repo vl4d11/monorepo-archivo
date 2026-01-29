@@ -1,0 +1,2 @@
+mkdir -p apps/proyecto-archivos-vladi/logs
+touch apps/proyecto-archivos-vladi/logs/.gitkeep

@@ -1,0 +1,26 @@
+@using Microsoft.AspNetCore.Hosting
+@inject IWebHostEnvironment Env
+@using proyecto_archivos_vladi.Helpers
+
+@if (ViewBag.IsDevelopment == true && Env.IsDevelopment())
+{
+    <script type="module">
+        import RefreshRuntime from 'http://localhost:5112/@@react-refresh';
+        RefreshRuntime.injectIntoGlobalHook(window);
+        window.$RefreshReg$ = () => {};
+        window.$RefreshSig$ = () => (type) => type;
+        window.__vite_plugin_react_preamble_installed__ = true;
+    </script>
+    <script type="module" src="http://localhost:5112/home/index.jsx"></script>
+}
+else
+{
+    var entry = "home/index.jsx";
+    var jsPath = ViteHelper.GetViteAsset(entry, Env);
+    var cssPaths = ViteHelper.GetViteCssAssets(entry, Env);
+    foreach (var cssPath in cssPaths)
+    {
+        <link rel="stylesheet" href="@cssPath" />
+    }
+    <script type="module" src="@jsPath"></script>
+}
