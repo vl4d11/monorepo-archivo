@@ -8,7 +8,7 @@ function App() {
   return (
     <BrowserRouter basename="/seguimiento/lotes">
       <Routes>
-        <Route index element={<Login />} />
+        <Route index path="/" element={<Login />} />
 
         <Route path="/page-base"
           element={
